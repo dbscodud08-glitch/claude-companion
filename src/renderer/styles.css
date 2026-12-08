@@ -91,8 +91,8 @@ html, body {
   display: none;
 }
 
-/* Expanded: reveal the full text. Only applied (via JS) to SELECTION bubbles
-   and only after a 3-second hover dwell — never to plain work-status bubbles.
+/* Expanded: reveal the full text. Applied (via JS) to every SELECTION bubble
+   as soon as it appears — never to plain work-status bubbles.
    Window is resized to fit in JS. Covers the question text and option labels. */
 .bubble.expanded .bubble-text {
   display: block;
@@ -146,7 +146,7 @@ html, body {
   white-space: nowrap;
 }
 
-/* When the bubble is expanded (2s hover dwell), reveal all option labels in
+/* When the bubble is expanded (selection bubbles), reveal all option labels in
    full — wrap instead of ellipsis. */
 .bubble.expanded .bubble-option {
   overflow: visible;

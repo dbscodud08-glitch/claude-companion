@@ -131,7 +131,7 @@ function refreshStatusBubble() {
 function showBubble({ text, options = [], requestId = null, mood = null, autoHideMs = null, thinking = false, isIdle = false, isDone = false }) {
   const myToken = ++bubbleToken;
   clearTimeout(hideTimer);
-  resetExpand(); // new content → drop any prior hover-expand state
+  resetExpand(); // new content → drop any prior expanded state
   bubble.style.display = 'block';
   // eslint-disable-next-line no-unused-expressions
   bubble.offsetHeight;
@@ -166,6 +166,7 @@ function showBubble({ text, options = [], requestId = null, mood = null, autoHid
     });
     bubbleOptions.appendChild(btn);
   });
+  if (options.length > 0) bubble.classList.add('expanded');
 
   if (mood) character.setMood(mood);
   // No talk()/squash overlay — the rigged model's own clips are the only motion.
@@ -260,28 +261,11 @@ bubble.addEventListener('click', (e) => {
   hideBubble();
 });
 
-// Reveal full text on hover — ONLY for selection bubbles (options present), and
-// ONLY after dwelling for 3s. Plain work-status bubbles never expand.
-let hoverExpandTimer = null;
+// Selection bubbles (options present) always show the full question and
+// option labels — no hover needed. Other bubbles keep the 3-line cap.
 function resetExpand() {
-  clearTimeout(hoverExpandTimer);
-  hoverExpandTimer = null;
   bubble.classList.remove('expanded');
 }
-function collapseBubble() {
-  const wasExpanded = bubble.classList.contains('expanded');
-  resetExpand();
-  if (wasExpanded) requestAnimationFrame(() => requestWindowResize(true)); // shrink back, animated
-}
-bubble.addEventListener('mouseenter', () => {
-  if (bubbleOptions.children.length === 0) return; // not a selection bubble → ignore
-  clearTimeout(hoverExpandTimer);
-  hoverExpandTimer = setTimeout(() => {
-    bubble.classList.add('expanded');
-    requestAnimationFrame(() => requestWindowResize(true)); // grow to fit, animated
-  }, 2000);
-});
-bubble.addEventListener('mouseleave', collapseBubble);
 
 characterHit.addEventListener('contextmenu', (e) => {
   e.preventDefault();

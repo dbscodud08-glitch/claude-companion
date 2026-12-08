@@ -2,7 +2,11 @@
 
 Claude Code가 지금 뭘 하는지 말풍선으로 보여주는 **Mac용 3D 캐릭터 위젯**이에요.
 
-<p align="center"><img src="docs/preview.png" width="200" alt="claude-companion 실행 화면"></p>
+<p align="center">
+  <img src="docs/permission.png" height="260" alt="허용/거부 묻기">
+  <img src="docs/selected.png" height="260" alt="선택 완료">
+  <img src="docs/done.png" height="260" alt="작업 완료">
+</p>
 
 - 화면 구석에 항상 떠 있는 3D 캐릭터 (숨쉬기·말하기 모션)
 - 작업 상태 표시 — `Reading foo.js…(1m)`, `✨ Done!`, `🔋 토큰 충전 중…`
@@ -27,7 +31,6 @@ npm start               # 위젯 켜기
 
 - **옮기기**: 캐릭터를 드래그
 - **메뉴**: 캐릭터 우클릭 또는 메뉴 막대의 🐾 아이콘 (끄기는 **Quit**)
-- **긴 말풍선 펼치기**: 말풍선에 마우스를 2초 올리기
 - **허용/거부 팝업 끄기**: `rm ~/.claude-companion/ask-permission` (다시 켜기: `touch` 같은 경로)
 - **캐릭터가 안 보이면**: 🐾 → Reset Position
 
