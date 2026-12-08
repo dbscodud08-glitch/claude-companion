@@ -5,8 +5,7 @@ Claude Code가 지금 뭘 하는지 말풍선으로 보여주는 **Mac용 3D 캐
 <p align="center">
   <img src="docs/1-idle.png" width="180" alt="대기">
   <img src="docs/2-permission.png" width="270" alt="허용/거부 묻기">
-  <img src="docs/3-selected.png" width="180" alt="선택 완료">
-  <img src="docs/4-done.png" width="180" alt="작업 완료">
+  <img src="docs/3-done.png" width="180" alt="작업 완료">
 </p>
 
 - 화면 구석에 항상 떠 있는 3D 캐릭터 (숨쉬기·말하기 모션)
