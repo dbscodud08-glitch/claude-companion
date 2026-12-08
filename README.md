@@ -3,9 +3,9 @@
 Claude Code가 지금 뭘 하는지 말풍선으로 보여주는 **Mac용 3D 캐릭터 위젯**이에요.
 
 <p align="center">
-  <img src="docs/state-idle.png" height="220" alt="대기">
-  <img src="docs/state-permission.png" height="220" alt="허용/거부 묻기">
-  <img src="docs/state-done.png" height="220" alt="작업 완료">
+  <img src="docs/state-idle.png" height="300" alt="대기">
+  <img src="docs/state-permission.png" height="300" alt="허용/거부 묻기">
+  <img src="docs/state-done.png" height="300" alt="작업 완료">
 </p>
 
 ## 설치
