@@ -1,0 +1,22 @@
+{
+  "name": "claude-companion",
+  "version": "0.1.0",
+  "description": "Always-on-top 3D character companion for Claude Code",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging",
+    "install-hooks": "node scripts/install-hooks.js",
+    "uninstall-hooks": "node scripts/install-hooks.js --uninstall"
+  },
+  "author": "chaeyoungyoon",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.0.0"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "ws": "^8.18.0",
+    "three": "^0.169.0"
+  }
+}

@@ -1,0 +1,265 @@
+/* ─── Terminal-style Claude Companion ─── */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Cascadia Mono', monospace;
+  color: #d4d4d4;
+  font-size: 11px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* Right-align so the character pins to the bottom-right corner of the
+     window. The window's bottom-right corner is held fixed on resize, so the
+     character stays put while the bubble above it grows up and to the left. */
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 8px;
+}
+
+/* ─── Speech bubble (terminal-style) ─── */
+.bubble {
+  /* Anchored centered directly above the character. Because it's positioned
+     relative to #character-wrap (which is pinned bottom-right and fixed-size),
+     the gap to the character is constant and the bubble only grows upward. */
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 8px); /* slight overlap into the canvas's empty top — closer to the head */
+  /* Content-sized width up to 130px; wraps text past that */
+  width: max-content;
+  max-width: 130px;
+  min-width: 40px;
+  background: rgba(20, 20, 22, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 6px;
+  border: 1px solid rgba(78, 201, 176, 0.35);
+  padding: 7px 9px 9px 9px;
+  margin-bottom: 0;
+  transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+              border-color 0.18s ease, background 0.18s ease;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  pointer-events: auto;
+  overflow: visible;
+  cursor: pointer;
+}
+
+.bubble:hover {
+  border-color: rgba(78, 201, 176, 0.6);
+  background: rgba(28, 28, 30, 0.96);
+}
+
+.bubble.hidden {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.9) translateY(8px);
+  pointer-events: none;
+}
+
+/* JS sets display:none after the fade-out completes to collapse layout */
+
+.bubble-text {
+  font-size: 11px;
+  line-height: 1.4;
+  color: #d4d4d4;
+  font-family: inherit;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  /* 3-line cap with ellipsis */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.bubble-text:empty {
+  display: none;
+}
+
+/* Expanded: reveal the full text. Only applied (via JS) to SELECTION bubbles
+   and only after a 3-second hover dwell — never to plain work-status bubbles.
+   Window is resized to fit in JS. Covers the question text and option labels. */
+.bubble.expanded .bubble-text {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+
+/* Elapsed-time badge inside a status bubble */
+.elapsed {
+  display: inline-block;
+  color: rgba(78, 201, 176, 0.8);
+  font-size: 9.5px;
+  font-weight: 400;
+}
+
+.bubble-options {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.bubble-options:empty {
+  display: none;
+}
+
+.bubble-option {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 7px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-family: inherit;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.12s ease;
+  color: #d4d4d4;
+  line-height: 1.3;
+  overflow: hidden;
+}
+
+.bubble-option .opt-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* When the bubble is expanded (2s hover dwell), reveal all option labels in
+   full — wrap instead of ellipsis. */
+.bubble.expanded .bubble-option {
+  overflow: visible;
+}
+.bubble.expanded .opt-label {
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+}
+
+.bubble-option:hover {
+  background: rgba(78, 201, 176, 0.12);
+  border-color: #4ec9b0;
+  color: #ffffff;
+}
+
+.bubble-option:active {
+  transform: scale(0.98);
+}
+
+.bubble-option .opt-num {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+  background: rgba(78, 201, 176, 0.18);
+  color: #4ec9b0;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+  font-family: inherit;
+}
+
+.bubble-option.selected {
+  background: rgba(78, 201, 176, 0.22);
+  color: #ffffff;
+  border-color: #4ec9b0;
+}
+
+.bubble-option.selected .opt-num {
+  background: #4ec9b0;
+  color: #1a1a1a;
+}
+
+/* Speech bubble tail — a downward pointer built from two stacked triangles:
+   a green outline triangle (::before) behind a dark fill triangle (::after).
+   green border continues onto the two exposed (lower) edges of the tail. As a
+   child of .bubble it paints over the bubble's bottom border, hiding the seam. */
+.bubble-tail {
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  background: rgba(20, 20, 22, 0.94);
+  border-right: 1px solid rgba(78, 201, 176, 0.35);
+  border-bottom: 1px solid rgba(78, 201, 176, 0.35);
+  transform: translateX(-50%) rotate(45deg);
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+/* Hover: the tail brightens together with the bubble body. */
+.bubble:hover .bubble-tail {
+  border-color: rgba(78, 201, 176, 0.6);
+  background: rgba(28, 28, 30, 0.96);
+}
+
+/* Scrollbar styling for terminal aesthetic */
+.bubble::-webkit-scrollbar {
+  width: 4px;
+}
+.bubble::-webkit-scrollbar-track {
+  background: transparent;
+}
+.bubble::-webkit-scrollbar-thumb {
+  background: rgba(78, 201, 176, 0.25);
+  border-radius: 2px;
+}
+
+/* ─── Character ─── */
+#character-wrap {
+  position: relative;
+  width: 128px;
+  height: 160px;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+#character-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#character-hit {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  cursor: grab;
+  /* macOS native window drag — smoother than JS setPosition every frame */
+  -webkit-app-region: drag;
+  /* debug: background: rgba(255,0,0,0.2); */
+}
+
+#character-hit:active {
+  cursor: grabbing;
+}
+
+/* Make sure interactive elements escape the drag region */
+.bubble,
+.bubble-option {
+  -webkit-app-region: no-drag;
+}
+
