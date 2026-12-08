@@ -1,6 +1,7 @@
 # claude-companion
 
 Claude Code가 지금 뭘 하는지 말풍선으로 보여주는 **Mac용 3D 캐릭터 위젯**이에요.
+대기·작업 중·질문·완료 등 상태에 따라 캐릭터가 손을 흔들거나 춤을 추는 등 다르게 움직여요.
 
 <p align="center">
   <img src="docs/state-idle.png" height="300" alt="대기">
