@@ -15,17 +15,32 @@ Claude Code가 지금 뭘 하는지 말풍선으로 보여주는 **Mac용 3D 캐
 
 ## 설치
 
-필요한 것: Mac, [Node.js](https://nodejs.org) (LTS)
+필요한 것: Mac, [Node.js](https://nodejs.org) (LTS 버전 설치)
+
+### 1. 파일 받기
+이 페이지 위쪽 초록색 **Code** 버튼 → **Download ZIP** → 받은 zip을 더블클릭해 압축을 풀어요.
+(폴더 이름이 `claude-companion-main`으로 생겨요. 바탕화면 등 원하는 곳에 두면 돼요.)
+
+### 2. 터미널에서 폴더로 이동
+**터미널** 앱을 열고(`⌘ + Space` → "터미널"), `cd ` (cd 뒤 한 칸 띄우기)를 입력한 다음 압축 푼 폴더를 터미널 창에 끌어다 놓고 **Enter**.
+
+### 3. 설치하고 켜기
+아래 세 줄을 복사해 터미널에 붙여넣고 **Enter**. 한 번에 넣어도 순서대로 실행돼요.
 
 ```shell
-git clone https://github.com/dbscodud08-glitch/claude-companion.git
-cd claude-companion
 npm install
-npm run install-hooks   # Claude Code와 연결 (기존 설정은 자동 백업)
-npm start               # 위젯 켜기
+npm run install-hooks
+npm start
 ```
 
-위젯을 켜 둔 채 평소처럼 Claude Code를 쓰면 돼요. 연결 해제는 `npm run uninstall-hooks`.
+- `npm install` — 필요한 파일 내려받기 (처음 한 번)
+- `npm run install-hooks` — Claude Code와 연결 (처음 한 번, 기존 설정은 자동 백업)
+- `npm start` — 위젯 켜기. 화면 오른쪽 아래에 캐릭터가 나타나요.
+
+다음부터는 2번처럼 폴더로 이동한 뒤 `npm start`만 하면 돼요. 위젯을 켜 둔 채 평소처럼 Claude Code를 쓰면 돼요.
+터미널을 닫으면 위젯도 꺼지니 터미널 창은 열어 두세요. 연결 해제는 `npm run uninstall-hooks`.
+
+> `git`을 쓸 줄 알면 1~2번 대신 `git clone https://github.com/dbscodud08-glitch/claude-companion.git && cd claude-companion` 도 돼요.
 
 ## 사용법
 
