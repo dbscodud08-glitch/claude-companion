@@ -38,10 +38,10 @@ npm start
 - `npm run install-hooks` — Claude Code와 연결 (처음 한 번, 기존 설정은 자동 백업)
 - `npm start` — 위젯 켜기. 화면 오른쪽 아래에 캐릭터가 나타나요.
 
-다음부터는 2번처럼 폴더로 이동한 뒤 `npm start`만 하면 돼요. 위젯을 켜 둔 채 평소처럼 Claude Code를 쓰면 돼요.
-터미널을 닫으면 위젯도 꺼지니 터미널 창은 열어 두세요. 연결 해제는 `npm run uninstall-hooks`.
+`npm start`로 켠 위젯은 터미널을 닫아도 계속 떠 있어요. 끄려면 캐릭터 우클릭 → **Quit**.
 
-> `git`을 쓸 줄 알면 1~2번 대신 `git clone https://github.com/dbscodud08-glitch/claude-companion.git && cd claude-companion` 도 돼요.
+- **다음에 다시 켤 때** (컴퓨터를 껐다 켰을 때 등): 2번처럼 폴더로 이동한 뒤 `npm start`만 입력해요.
+- **Claude Code 연결 해제**: 폴더에서 `npm run uninstall-hooks`
 
 ## 사용법
 
@@ -57,8 +57,3 @@ npm start
 3. 위젯을 다시 켜고, 우클릭 → **캐릭터 맞추기**에서 방향·크기를 조절한 뒤 저장해요.
 
 자세한 내용: [CUSTOM_MODEL.md](CUSTOM_MODEL.md) · 애니메이션 리깅: [RIGGING.md](RIGGING.md)
-
-## 동작 방식
-
-Claude Code hook → 로컬 서버(`127.0.0.1:47474`) → Electron 위젯(three.js).
-질문·권한 요청은 서버가 위젯에서 고른 답을 기다렸다가 Claude에 돌려줘요.
