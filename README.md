@@ -3,15 +3,10 @@
 Claude Code가 지금 뭘 하는지 말풍선으로 보여주는 **Mac용 3D 캐릭터 위젯**이에요.
 
 <p align="center">
-  <img src="docs/state-idle.png" height="440" alt="대기">
-  <img src="docs/state-permission.png" height="440" alt="허용/거부 묻기">
-  <img src="docs/state-done.png" height="440" alt="작업 완료">
+  <img src="docs/state-idle.png" height="300" alt="대기">
+  <img src="docs/state-permission.png" height="300" alt="허용/거부 묻기">
+  <img src="docs/state-done.png" height="300" alt="작업 완료">
 </p>
-
-- 화면 구석에 항상 떠 있는 3D 캐릭터 (숨쉬기·말하기 모션)
-- 작업 상태 표시 — `Reading foo.js…(1m)`, `✨ Done!`, `🔋 토큰 충전 중…`
-- Claude가 물어보거나 위험한 명령을 실행할 때 말풍선 버튼으로 바로 답하기
-- 내 캐릭터(`.glb`)로 바꾸기 가능
 
 ## 설치
 
@@ -37,11 +32,6 @@ npm start
 - `npm run install-hooks` — Claude Code와 연결 (처음 한 번, 기존 설정은 자동 백업)
 - `npm start` — 위젯 켜기. 화면 오른쪽 아래에 캐릭터가 나타나요.
 
-`npm start`로 켠 위젯은 터미널을 닫아도 계속 떠 있어요. 끄려면 캐릭터 우클릭 → **Quit**.
-
-- **다음에 다시 켤 때** (컴퓨터를 껐다 켰을 때 등): 2번처럼 폴더로 이동한 뒤 `npm start`만 입력해요.
-- **Claude Code 연결 해제**: 폴더에서 `npm run uninstall-hooks`
-
 ## 캐릭터가 보여주는 상태
 
 | 상태 | 말풍선 | 언제 |
@@ -61,10 +51,13 @@ npm start
 
 ## 사용법
 
+- **켜기**: 폴더에서 `npm start` — 터미널을 닫아도 위젯은 계속 떠 있어요. 컴퓨터를 껐다 켰을 때도 이렇게 다시 켜요.
+- **끄기**: 캐릭터 우클릭 → **Quit**
 - **옮기기**: 캐릭터를 드래그
-- **메뉴**: 캐릭터 우클릭 또는 메뉴 막대의 🐾 아이콘 (끄기는 **Quit**)
+- **메뉴**: 캐릭터 우클릭 또는 메뉴 막대의 🐾 아이콘
 - **허용/거부 팝업 끄기**: `rm ~/.claude-companion/ask-permission` (다시 켜기: `touch` 같은 경로)
 - **캐릭터가 안 보이면**: 🐾 → Reset Position
+- **Claude Code 연결 해제**: 폴더에서 `npm run uninstall-hooks`
 
 ## 내 캐릭터로 바꾸기
 
